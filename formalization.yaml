@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 268: total domination and the average distance between centres"
+  description: >-
+    A Lean 4 / Mathlib proof of Conjecture 268 of E. DeLaViña's "Written on the Wall II"
+    (a conjecture of the computer program Graffiti.pc, status O): every connected graph G on at
+    least two vertices satisfies γ_t(G) ≥ ⌊1 + dist_avg(C)⌋, where C is the centre and dist_avg(C)
+    is the average of the nonzero distances between centre vertices. The key lemma, of independent
+    interest, is that a connected graph with a total dominating set D has two adjacent vertices
+    whose distance to every vertex is at most |D| (refining the known bound rad ≤ γ_t). It is
+    proved by passing to a spanning tree in which D is still totally dominating, bounding the
+    diameter d of that tree by d + 1 ≤ 2|D|, and taking the two middle vertices of a diametral path.
+  authors:
+    - "Ari Gilchrist"
+  responsible_maintainers:
+    - "Ari Gilchrist"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proof of Written on the Wall II Conjecture 268"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of this proof, given in this repository (PROOF.md and the Lean
+      development). A search on 28 Nov 2026 of the Palomar registry, the formal-conjectures
+      repository (files, issues and pull requests), GitHub, the AI Village graffiti-verification
+      repository (which only screened the conjecture computationally, to order 8) and the web found
+      no earlier proof or refutation; the conjecture is listed as open on the WOWII page (Wayback
+      snapshot of 23 July 2026). Novelty beyond that search is not established; in particular the
+      full text of Desormeaux and Henning (J. Comb. Optim. 31 (2016) 52-66), which treats some
+      Graffiti.pc lower bounds on total domination, could not be accessed, although the WOWII page
+      credits that paper only with a different conjecture in this block.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 268"
+    authors: ["Ermelinda DeLaViña"]
+    contributors:
+      - name: "Graffiti.pc"
+        role: "computer program that generated the conjecture"
+    id: "http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html"
+    type: "web discussion"
+    location: "Conjecture 268"
+    relationship: "background"
+    note: "Source of the conjecture and of the definitions used (total domination number, centre, average distance between centre vertices, floor)."
+    author_endorsement: "not-contacted"
+  - title: "Some conjectures of Graffiti.pc on total domination"
+    authors: ["Ermelinda DeLaViña", "Qi Liu", "Ryan Pepper", "Bill Waller", "Douglas B. West"]
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Proves γ_t(G) ≥ rad(G) for connected graphs; the key lemma here re-derives and refines this
+      bound by a self-contained argument; the paper is not used directly.
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C12"]
+
+status:
+  scope: "Complete proof of WOWII Conjecture 268 as formalised in Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture268.conjecture268"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code (VS Code extension)"
+      tool_setup: >-
+        Interactive agent session with shell access: C programs with nauty geng for exhaustive
+        computer search over connected graphs, web search for the literature check, and the local
+        Lean/Lake toolchain for compiling the formalisation.
+      cost:
+        wall_time: "a few hours within a longer interactive session (28 November 2026)"
+        spend_usd: "subscription-based usage"
+        hardware: "API-only model; a laptop for Lean builds and computer search"
+      prompting_notes: >-
+        The human asked the agent to find genuinely open problems and prove them in Lean,
+        after checking that nobody had done them yet. The agent selected the problem, checked its
+        status, found the proof, wrote PROOF.md and the Lean development.
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The mathematics and the Lean code were produced by an AI agent; the human author directed
+    the work. The statement was also checked exhaustively on all connected graphs with at most
+    10 vertices under two readings of dist_avg(C).
+
+fidelity:
+  divergences: >-
+    The conjecture is not in google-deepmind/formal-conjectures, so the statement in
+    Challenge.lean was written for this project, following the WOWII glossary. γ_t is the least
+    size of a set D with every vertex adjacent to a vertex of D. C is Mathlib's SimpleGraph.center
+    (vertices of minimum eccentricity). dist_avg(C) is WOWII definition 61, "average distance
+    between center vertices": the average of all nonzero distances dist(u,v) with u, v in C (over
+    ordered pairs, which gives the same average as unordered pairs), taken to be 0 when C is a
+    single vertex. The entry's own definition links name only total domination, FLOOR and
+    CEILING; definition 61 is the glossary entry for the notation dist_avg(C). The later definition
+    109 (average distance from a set) gives a different reading; the informal proof in PROOF.md
+    covers it as well, but only the definition-61 reading is formalised. The graph is assumed to
+    have at least two vertices so that γ_t is defined.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    The Lean proof compiles with no sorry, and #print axioms reports only propext,
+    Classical.choice and Quot.sound. The definitions and theorem statement in Solution.lean are
+    textually identical to those in Challenge.lean.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture268"
+  statements:
+    - source: "WOWII Conjecture 268"
+      lean: "WrittenOnTheWallII.GraphConjecture268.conjecture268"
+      module: "Challenge / Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The proof (informal and formal) was found and written by Claude Opus 5.5 (Anthropic), working
+  as an agent in Claude Code under the direction of Ari Gilchrist; Claude is credited here and in
+  automation.methods because Palomar reserves the authors field for humans. Three tree lemmas are
+  shared with the companion formalisation of WOWII Conjecture 380.

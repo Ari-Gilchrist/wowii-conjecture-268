@@ -1,0 +1,56 @@
+# Written on the Wall II, Conjecture 268: proof
+
+**Statement** (DeLaViña, *Written on the Wall II*, status O as of the 23 July 2026 archive).
+
+> If G is a simple connected graph, then γ_t(G) ≥ FLOOR[1 + dist_avg(C)], where C is the set of center vertices.
+
+**Reading.** dist_avg(C) is the average of all nonzero distances d(u,v) with u, v ∈ C. This is WOWII definition 61 ("average distance between center vertices"), the notation in force when the conjecture was posted. If |C| = 1 there are no nonzero distances and we take the average to be 0.
+
+The proof below also covers the later definition 109 (average of the positive values dist(C,v) over v ∈ V). Definition 38 is ruled out for this pair of entries: under it the sibling conjecture 269 fails on 5-vertex graphs.
+
+Write n ≥ 2, k = γ_t(G), r = rad(G).
+
+## Lemma 1: centres are within r of everything
+
+If u ∈ C then d(u,v) ≤ ecc(u) = r for every vertex v. Hence every nonzero distance between centres lies in [1, r], so dist_avg(C) ≤ r.
+
+## Lemma 2: two adjacent vertices of eccentricity ≤ γ_t
+
+Let D be a total dominating set with |D| = k. Every vertex of G[D] has a neighbour in D, so every component of G[D] has at least 2 vertices; hence G[D] has t ≤ k/2 components.
+
+*Joining the components.* Form the auxiliary graph on these components, two components being adjacent when their distance in G is at most 3. This graph is connected. Otherwise, split the components into nonempty classes 𝒜, ℬ with every 𝒜–ℬ distance ≥ 4, and take a shortest path x = u₀, u₁, …, u_ℓ = y from ∪𝒜 to ∪ℬ, so ℓ ≥ 4. The vertex u₂ has a neighbour z ∈ D.
+- If z lies in an 𝒜-component, then z, u₂, …, y is a shorter 𝒜–ℬ path.
+- If z lies in a ℬ-component, then d(x, z) ≤ 3.
+
+Either way we have a contradiction.
+
+So we can join the components along a spanning tree of the auxiliary graph, adding at most 2 internal vertices per join. The result is a connected subgraph Q ⊇ D with
+
+|Q| ≤ k + 2(t − 1) ≤ 2k − 2.
+
+*The centre of a spanning tree.* Let T_Q be a spanning tree of Q. Then diam(T_Q) ≤ |Q| − 1 ≤ 2k − 3.
+- If diam(T_Q) is odd, T_Q has two adjacent centres c₁, c₂ with ecc_{T_Q}(cᵢ) = (diam + 1)/2 ≤ k − 1.
+- If it is even, T_Q has one centre c₁ with ecc_{T_Q}(c₁) = diam/2 ≤ k − 2 (because diam ≤ 2k − 4), and any neighbour c₂ of c₁ in T_Q has ecc_{T_Q}(c₂) ≤ k − 1.
+
+(Q has at least 2 vertices, since D does.)
+
+*Back to G.* Every vertex x of G has a neighbour y ∈ D ⊆ Q, so
+
+d_G(cᵢ, x) ≤ d_{T_Q}(cᵢ, y) + 1 ≤ k.
+
+**Conclusion.** G has two adjacent vertices c₁, c₂ with ecc_G(cᵢ) ≤ γ_t(G). In particular rad(G) ≤ γ_t(G), a known theorem (DeLaViña et al.), here with the extra adjacency information.
+
+## Proof of Conjecture 268
+
+Let a = dist_avg(C), so 0 ≤ a ≤ r by Lemma 1.
+
+1. **r ≤ 1.** Then a ≤ 1, so ⌊1 + a⌋ ≤ 2 ≤ γ_t (n ≥ 2).
+2. **r < k.** Then ⌊1 + a⌋ ≤ 1 + r ≤ k.
+3. **r = k ≥ 2.** By Lemma 2 there are adjacent c₁, c₂ with ecc(cᵢ) ≤ k = r. Since every eccentricity is ≥ r, both are centres. So the nonzero centre distances (all ≤ r by Lemma 1) include d(c₁, c₂) = 1 < r, giving a < r. Hence ⌊1 + a⌋ ≤ r = k.
+
+In every case γ_t(G) ≥ ⌊1 + dist_avg(C)⌋. ∎
+
+**Remarks.**
+- The bound is sharp; there are many tight cases, e.g. paths.
+- **Computer check:** 0 violations on all connected graphs with n ≤ 10 (11.7M graphs) under both definitions 61 and 109; n = 11 is running.
+- **Status:** not on Palomar, no formal-conjectures issue (28 Nov 2026); AI Village only screened it (clean to n = 8). Not covered by Desormeaux–Henning (2016), whose only credited result in this block is the girth-5 entry.
