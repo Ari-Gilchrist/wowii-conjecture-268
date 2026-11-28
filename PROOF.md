@@ -82,4 +82,4 @@ In every case γ_t(G) ≥ ⌊1 + dist_avg(C)⌋. ∎
 **Remarks.**
 - The bound is sharp; there are many tight cases, e.g. paths.
 - **Computer check:** 0 violations on all connected graphs with n ≤ 10 (11.7M graphs) under both definitions 61 and 109, and on all 1,006,700,565 connected graphs with n = 11 under definition 109.
-- **Status:** not on Palomar, no formal-conjectures issue (28 Nov 2026); AI Village only screened it (clean to n = 8). Not covered by Desormeaux–Henning (2016), whose only credited result in this block is the girth-5 entry.
+- **Status:** not on Palomar, no formal-conjectures issue (28 Nov 2026); AI Village only screened it (clean to n = 8). Desormeaux and Henning (J. Comb. Optim. 31 (2016) 52–66) prove and disprove some Graffiti.pc lower bounds on total domination. The WOWII page credits that paper only with a different entry in this block (the girth-5 bound), and still lists Conjecture 268 as open. We infer from that attribution that the paper probably does not treat Conjecture 268, but we could not access its full text, so this is not certain.
