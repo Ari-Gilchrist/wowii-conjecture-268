@@ -16,6 +16,35 @@ If u ∈ C then d(u,v) ≤ ecc(u) = r for every vertex v. Hence every nonzero di
 
 ## Lemma 2: two adjacent vertices of eccentricity ≤ γ_t
 
+**Lemma 2.** Let G be connected with at least two vertices and let D be a total dominating set. Then G has two adjacent vertices a, b with d(a, x) ≤ |D| and d(b, x) ≤ |D| for every vertex x.
+
+This is the argument formalised in Lean (`W268/Tree.lean`, `W268/Dom.lean`; the lemma is `W268.exists_adj_dist_le`).
+
+**Step 1: a spanning tree in which D is still totally dominating** (`exists_isTree_tds`).
+- Let G_D be the graph of the edges of G with both ends in D. Take a spanning forest F of G_D: F is acyclic and has the same reachability as G_D.
+- Every x ∈ D has a G_D-neighbour, because D is totally dominating. So x has an F-neighbour, and that neighbour lies in D.
+- For each vertex v ∉ D, add one edge from v to a neighbour g(v) ∈ D. At the moment it is added, v is isolated, so v is not reachable from g(v) and the graph stays acyclic.
+- Extend the resulting acyclic subgraph of G to a spanning tree T ≤ G.
+
+In T every vertex has a neighbour in D.
+
+**Step 2: a diametral path of T is short** (`length_add_one_le`). Let w₀, w₁, …, w_d be a shortest walk in T between two vertices at distance d = diam(T). Choose for each wᵢ a neighbour g(wᵢ) ∈ D.
+- Suppose two indices i < l have the same dominator x. Then d(wᵢ, w_l) ≤ 2, and along a shortest walk d(wᵢ, w_l) ≥ l − i, so l ∈ {i + 1, i + 2}.
+- If l = i + 1, then x, wᵢ, w_{i+1} is a triangle, which is impossible in a tree.
+
+So each dominator serves at most two path vertices, which gives d + 1 ≤ 2|D|.
+
+**Step 3: the centre of the tree** (`dist_getVert_le`). Fix a vertex x and let f(i) = d_T(wᵢ, x).
+- Consecutive values differ by exactly 1, because adjacent vertices of a tree are at different distances from x.
+- Once f increases it keeps increasing, because a tree vertex has at most one neighbour closer to x.
+- Since d_T(w₀, x) ≤ d and d_T(w_d, x) ≤ d (the path is diametral), this unimodality gives f(i) ≤ max(i, d − i).
+
+**Conclusion.** Put i = ⌊d/2⌋. The adjacent vertices a = wᵢ and b = w_{i+1} satisfy d_T(a, x), d_T(b, x) ≤ ⌊d/2⌋ + 1 ≤ |D| for all x, by Step 2. Since T ≤ G, distances in G are at most those in T. ∎
+
+In particular rad(G) ≤ γ_t(G), a known theorem (DeLaViña et al.), here with the extra adjacency information.
+
+### Alternative proof of Lemma 2 (not the one formalised)
+
 Let D be a total dominating set with |D| = k. Every vertex of G[D] has a neighbour in D, so every component of G[D] has at least 2 vertices; hence G[D] has t ≤ k/2 components.
 
 *Joining the components.* Form the auxiliary graph on these components, two components being adjacent when their distance in G is at most 3. This graph is connected. Otherwise, split the components into nonempty classes 𝒜, ℬ with every 𝒜–ℬ distance ≥ 4, and take a shortest path x = u₀, u₁, …, u_ℓ = y from ∪𝒜 to ∪ℬ, so ℓ ≥ 4. The vertex u₂ has a neighbour z ∈ D.
@@ -38,7 +67,7 @@ So we can join the components along a spanning tree of the auxiliary graph, addi
 
 d_G(cᵢ, x) ≤ d_{T_Q}(cᵢ, y) + 1 ≤ k.
 
-**Conclusion.** G has two adjacent vertices c₁, c₂ with ecc_G(cᵢ) ≤ γ_t(G). In particular rad(G) ≤ γ_t(G), a known theorem (DeLaViña et al.), here with the extra adjacency information.
+So G has two adjacent vertices c₁, c₂ with ecc_G(cᵢ) ≤ γ_t(G), which is Lemma 2 again by a different route.
 
 ## Proof of Conjecture 268
 
@@ -52,5 +81,5 @@ In every case γ_t(G) ≥ ⌊1 + dist_avg(C)⌋. ∎
 
 **Remarks.**
 - The bound is sharp; there are many tight cases, e.g. paths.
-- **Computer check:** 0 violations on all connected graphs with n ≤ 10 (11.7M graphs) under both definitions 61 and 109; n = 11 is running.
+- **Computer check:** 0 violations on all connected graphs with n ≤ 10 (11.7M graphs) under both definitions 61 and 109, and on all 1,006,700,565 connected graphs with n = 11 under definition 109.
 - **Status:** not on Palomar, no formal-conjectures issue (28 Nov 2026); AI Village only screened it (clean to n = 8). Not covered by Desormeaux–Henning (2016), whose only credited result in this block is the girth-5 entry.
